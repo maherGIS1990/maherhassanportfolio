@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة مؤشرات تقييم حالة الطرق — GIS Dashboard</title>
+
+  <!-- Cairo Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --high: #ef4444;
+      --medium: #f59e0b;
+      --low: #10b981;
+      --accent: #38bdf8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Cairo", "Tahoma", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .header-title p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #e2e8f0;
+    }
+
+    .container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Filter Bar */
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .filter-group select,
+    .filter-group input[type="text"] {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .filter-group select:focus,
+    .filter-group input:focus {
+      border-color: var(--accent);
+    }
+    .filter-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-secondary { background: var(--surface-2); color: #e2e8f0; border: 1px solid var(--border); }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      padding: 7px 0;
+      cursor: pointer;
+    }
+
+    /* KPIs */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; right: 0;
+      width: 4px; height: 100%;
+      background: var(--accent);
+    }
+    .kpi-card.high::before { background: var(--high); }
+    .kpi-card.med::before { background: var(--medium); }
+    .kpi-card.low::before { background: var(--low); }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .kpi-value { font-size: 1.65rem; font-weight: 800; margin: 2px 0; }
+    .kpi-sub { font-size: 0.76rem; color: #cbd5e1; }
+
+    /* Main Grid: Map + Charts */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 1100px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.7);
+      padding-bottom: 8px;
+    }
+    .card-header h2 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .card-header span {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    #map {
+      width: 100%;
+      height: 520px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      z-index: 1;
+    }
+
+    .charts-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 700px) {
+      .charts-col { grid-template-columns: 1fr; }
+    }
+    .chart-box {
+      position: relative;
+      height: 230px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 390px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      text-align: right;
+    }
+    thead th {
+      position: sticky;
+      top: 0;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 9px 10px;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border);
+      z-index: 2;
+    }
+    tbody td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      color: #e2e8f0;
+    }
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+    tbody tr:hover {
+      background: rgba(59, 130, 246, 0.14);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .pill-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .pill-medium { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .pill-low { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.45); }
+    .pill-yes { background: rgba(16, 185, 129, 0.15); color: #6ee7b7; }
+    .pill-no { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .pill-pic { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    /* Leaflet Popup */
+    .leaflet-popup-content-wrapper {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      font-family: "Cairo", "Tahoma", sans-serif;
+    }
+    .leaflet-popup-tip { background: #0f172a; }
+    .popup-grid {
+      font-size: 0.8rem;
+      line-height: 1.55;
+      min-width: 220px;
+    }
+    .popup-grid img {
+      width: 100%;
+      max-height: 150px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-top: 8px;
+      border: 1px solid #334155;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-title">
+      <h1>لوحة مؤشرات تقييم حالة الطرق — نظم المعلومات الجغرافية (GIS)</h1>
+      <p>تحليل تفاعلي لعيوب الطرق والأولويات وحالة الصيانة والأحياء مستخرج مباشرةً من قاعدة البيانات الجغرافية</p>
+    </div>
+    <div class="header-meta">
+      <span class="badge" id="metaDb">قاعدة البيانات: ...</span>
+      <span class="badge" id="metaDate">آخر تحديث: ...</span>
+      <span class="badge" id="metaAuthor">إعداد: ماهر حسن — استشاري نظم المعلومات الجغرافية</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Filters -->
+    <section class="filters">
+      <div class="filter-group">
+        <label for="fDistrict">الحي</label>
+        <select id="fDistrict"><option value="ALL">جميع الأحياء</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="fPriority">الأولوية</label>
+        <select id="fPriority">
+          <option value="ALL">الكل</option>
+          <option value="High">عالية (High)</option>
+          <option value="Medium">متوسطة (Medium)</option>
+          <option value="Low">منخفضة (Low)</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fType">نوع العيب</label>
+        <select id="fType"><option value="ALL">جميع الأنواع</option></select>
+      </div>
+      <div class="filter-group">
+        <label for="fRepaired">حالة الإصلاح</label>
+        <select id="fRepaired">
+          <option value="ALL">الكل</option>
+          <option value="No">غير مصلح (تحتاج صيانة)</option>
+          <option value="Yes">تم الإصلاح</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="fSearch">بحث بالمعرف أو الشارع</label>
+        <input type="text" id="fSearch" placeholder="مثال: DEMO-DF-0114 أو النزهة..." />
+      </div>
+      <div class="filter-group">
+        <label class="check-inline">
+          <input type="checkbox" id="fPicOnly" />
+          <span>النقاط التي بها صور فقط (18)</span>
+        </label>
+      </div>
+      <div class="filter-actions">
+        <button class="btn btn-secondary" id="btnReset">إعادة ضبط</button>
+        <button class="btn btn-primary" id="btnCsv">تصدير CSV</button>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpis">
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي العيوب (المعروضة)</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+        <div class="kpi-sub" id="kpiTotalSub">من أصل 404 عيباً</div>
+      </div>
+      <div class="kpi-card high">
+        <div class="kpi-label">أولوية قصوى غير مصلحة</div>
+        <div class="kpi-value" id="kpiHighUnrep">0</div>
+        <div class="kpi-sub">تحتاج إلى تدخل صيانة عاجل</div>
+      </div>
+      <div class="kpi-card med">
+        <div class="kpi-label">إجمالي مساحة الضرر</div>
+        <div class="kpi-value" id="kpiArea">0 م²</div>
+        <div class="kpi-sub" id="kpiAvgDepth">متوسط العمق: 0 سم</div>
+      </div>
+      <div class="kpi-card low">
+        <div class="kpi-label">نسبة الإصلاح المنجز</div>
+        <div class="kpi-value" id="kpiRepairRate">0%</div>
+        <div class="kpi-sub" id="kpiRepairSub">0 مصلح | 0 متبقي</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">شبكة الطرق (STREET)</div>
+        <div class="kpi-value" id="kpiNetwork">333.05 كم</div>
+        <div class="kpi-sub" id="kpiSegments">3,162 مقطع طريق</div>
+      </div>
+    </section>
+
+    <!-- Map + Charts -->
+    <section class="main-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>الخريطة التفاعلية لعيوب الطرق والأحياء</h2>
+          <span id="mapCountLabel">0 نقطة معروضة</span>
+        </div>
+        <div id="map"></div>
+      </div>
+
+      <div class="charts-col">
+        <div class="card">
+          <div class="card-header"><h2>العيوب حسب النوع</h2></div>
+          <div class="chart-box"><canvas id="chartTypes"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>الأولوية × حالة الإصلاح</h2></div>
+          <div class="chart-box"><canvas id="chartPriority"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>التوزيع حسب الأحياء</h2></div>
+          <div class="chart-box"><canvas id="chartDistricts"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>الجدول الزمني للفحوصات</h2></div>
+          <div class="chart-box"><canvas id="chartTimeline"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Table -->
+    <section class="card">
+      <div class="card-header">
+        <h2>جدول بيانات العيوب التفصيلي (انقر على أي صف للانتقال إليه على الخريطة)</h2>
+        <span id="tableCountLabel">0 صف</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم النقطة</th>
+              <th>الحي</th>
+              <th>اسم الشارع</th>
+              <th>نوع العيب</th>
+              <th>الأولوية</th>
+              <th>المساحة (م²)</th>
+              <th>تاريخ الفحص</th>
+              <th>الإصلاح</th>
+              <th>الصورة</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer" id="footerInfo"></footer>
+  </main>
+
+  <!-- Data exported directly from Road Condition Assessment using GIS.gdb -->
+  <script src="dashboard_data.js"></script>
+  <!-- Leaflet & Chart.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    const DATA = window.ROAD_DASHBOARD_DATA;
+    if (!DATA) {
+      alert("لم يتم العثور على ملف البيانات dashboard_data.js. شغّل build_dashboard_data.py لتصدير البيانات من قاعدة البيانات.");
+    }
+
+    const TYPE_AR = {
+      Pothole: "حفر",
+      Longitudinal_Crack: "شقوق طولية",
+      Transverse_Crack: "شقوق عرضية",
+      Alligator_Cracking: "تشققات شبكية",
+      Patching: "ترقيعات",
+      Rutting: "تخدد"
+    };
+    const PRIO_COLOR = { High: "#ef4444", Medium: "#f59e0b", Low: "#10b981" };
+
+    // Populate Header Meta
+    document.getElementById("metaDb").textContent = `قاعدة البيانات: ${DATA.meta.database}`;
+    document.getElementById("metaDate").textContent = `آخر تحديث: ${DATA.meta.generated_at}`;
+    document.getElementById("metaAuthor").textContent = `إعداد: ${DATA.meta.author}`;
+    document.getElementById("kpiNetwork").textContent = `${DATA.meta.street_length_km} كم`;
+    document.getElementById("kpiSegments").textContent = `${DATA.meta.street_segments.toLocaleString()} مقطع طريق`;
+    document.getElementById("footerInfo").textContent = `${DATA.meta.project} | ${DATA.meta.crs} | ${DATA.meta.author}`;
+
+    // Populate Filter Dropdowns
+    const districtsSet = [...new Set(DATA.defects.map(d => d.district))].sort();
+    const typesSet = [...new Set(DATA.defects.map(d => d.type))].sort();
+    const fDistrict = document.getElementById("fDistrict");
+    const fType = document.getElementById("fType");
+    districtsSet.forEach(d => {
+      const opt = document.createElement("option");
+      opt.value = d; opt.textContent = d;
+      fDistrict.appendChild(opt);
+    });
+    typesSet.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t; opt.textContent = `${TYPE_AR[t] || t} (${t})`;
+      fType.appendChild(opt);
+    });
+
+    // Initialize Leaflet Map
+    const map = L.map("map", { zoomControl: true }).setView([24.77, 46.72], 13);
+    const darkTiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap &copy; CARTO"
+    }).addTo(map);
+    const osmTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    });
+    L.control.layers({ "خريطة داكنة": darkTiles, "خريطة الشوارع (OSM)": osmTiles }).addTo(map);
+
+    // District Polygons Layer
+    const districtLayer = L.geoJSON(DATA.districts, {
+      style: {
+        color: "#38bdf8",
+        weight: 2,
+        fillColor: "#1e3a8a",
+        fillOpacity: 0.12
+      },
+      onEachFeature: (feat, layer) => {
+        layer.bindTooltip(`حي ${feat.properties.name_ar} (${feat.properties.area_km2} كم²)`, { sticky: true });
+        layer.on("click", () => {
+          fDistrict.value = feat.properties.name_ar;
+          applyFilters();
+        });
+      }
+    }).addTo(map);
+    map.fitBounds(districtLayer.getBounds(), { padding: [15, 15] });
+
+    const markersLayer = L.layerGroup().addTo(map);
+    let markerByOid = {};
+
+    // Chart.js defaults
+    Chart.defaults.color = "#cbd5e1";
+    Chart.defaults.font.family = '"Cairo", "Tahoma", sans-serif';
+    let charts = {};
+
+    function getFiltered() {
+      const dist = fDistrict.value;
+      const prio = document.getElementById("fPriority").value;
+      const type = fType.value;
+      const rep = document.getElementById("fRepaired").value;
+      const q = document.getElementById("fSearch").value.trim().toLowerCase();
+      const picOnly = document.getElementById("fPicOnly").checked;
+
+      return DATA.defects.filter(d => {
+        if (dist !== "ALL" && d.district !== dist) return false;
+        if (prio !== "ALL" && d.priority !== prio) return false;
+        if (type !== "ALL" && d.type !== type) return false;
+        if (rep !== "ALL" && d.repaired !== rep) return false;
+        if (picOnly && !d.has_pic) return false;
+        if (q && !(d.id.toLowerCase().includes(q) || d.road.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function updateKPIs(rows) {
+      const total = rows.length;
+      const highUnrep = rows.filter(r => r.priority === "High" && r.repaired === "No").length;
+      const totalArea = rows.reduce((s, r) => s + r.area_m2, 0);
+      const avgDepth = total ? rows.reduce((s, r) => s + r.depth_cm, 0) / total : 0;
+      const repYes = rows.filter(r => r.repaired === "Yes").length;
+      const repRate = total ? (repYes / total) * 100 : 0;
+
+      document.getElementById("kpiTotal").textContent = total.toLocaleString();
+      document.getElementById("kpiTotalSub").textContent = `من أصل ${DATA.defects.length} عيباً`;
+      document.getElementById("kpiHighUnrep").textContent = highUnrep.toLocaleString();
+      document.getElementById("kpiArea").textContent = `${totalArea.toFixed(2)} م²`;
+      document.getElementById("kpiAvgDepth").textContent = `متوسط العمق: ${avgDepth.toFixed(2)} سم`;
+      document.getElementById("kpiRepairRate").textContent = `${repRate.toFixed(1)}%`;
+      document.getElementById("kpiRepairSub").textContent = `${repYes} مصلح | ${total - repYes} متبقي`;
+    }
+
+    function updateMap(rows) {
+      markersLayer.clearLayers();
+      markerByOid = {};
+      rows.forEach(d => {
+        if (d.lat == null || d.lon == null) return;
+        const color = PRIO_COLOR[d.priority] || "#38bdf8";
+        const marker = L.circleMarker([d.lat, d.lon], {
+          radius: d.priority === "High" ? 7 : 5,
+          color: "#ffffff",
+          weight: d.has_pic ? 2 : 1,
+          fillColor: color,
+          fillOpacity: 0.9
+        });
+        const picHtml = d.pic ? `<img src="${d.pic}" alt="${d.id}" />` : "";
+        marker.bindPopup(`
+          <div class="popup-grid" dir="rtl">
+            <strong>${d.id}</strong> — ${TYPE_AR[d.type] || d.type}<br/>
+            الحي: <b>${d.district}</b> | الشارع: <b>${d.road}</b><br/>
+            الأولوية: <b>${d.priority}</b> | الإصلاح: <b>${d.repaired === "Yes" ? "تم" : "لا"}</b><br/>
+            المساحة: <b>${d.area_m2} م²</b> | تاريخ الفحص: <b>${d.inspection_date || "-"}</b><br/>
+            الإحداثيات (UTM): <code>${d.x}, ${d.y}</code>
+            ${picHtml}
+          </div>
+        `);
+        marker.addTo(markersLayer);
+        markerByOid[d.oid] = marker;
+      });
+      document.getElementById("mapCountLabel").textContent = `${rows.length} نقطة معروضة`;
+    }
+
+    function updateCharts(rows) {
+      // 1. Defect Types
+      const typeCounts = {};
+      rows.forEach(r => { typeCounts[r.type] = (typeCounts[r.type] || 0) + 1; });
+      const tLabels = Object.keys(typeCounts).map(k => TYPE_AR[k] || k);
+      const tVals = Object.values(typeCounts);
+      if (charts.types) charts.types.destroy();
+      charts.types = new Chart(document.getElementById("chartTypes"), {
+        type: "doughnut",
+        data: {
+          labels: tLabels,
+          datasets: [{
+            data: tVals,
+            backgroundColor: ["#ef4444", "#3b82f6", "#06b6d4", "#a855f7", "#10b981", "#f59e0b"],
+            borderColor: "#111827"
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } } }
+      });
+
+      // 2. Priority x Repaired
+      const prios = ["High", "Medium", "Low"];
+      const repNo = prios.map(p => rows.filter(r => r.priority === p && r.repaired === "No").length);
+      const repYes = prios.map(p => rows.filter(r => r.priority === p && r.repaired === "Yes").length);
+      if (charts.prio) charts.prio.destroy();
+      charts.prio = new Chart(document.getElementById("chartPriority"), {
+        type: "bar",
+        data: {
+          labels: ["عالية (High)", "متوسطة (Medium)", "منخفضة (Low)"],
+          datasets: [
+            { label: "غير مصلح", data: repNo, backgroundColor: "#ef4444" },
+            { label: "تم الإصلاح", data: repYes, backgroundColor: "#10b981" }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+        }
+      });
+
+      // 3. Districts
+      const distCounts = {};
+      rows.forEach(r => { distCounts[r.district] = (distCounts[r.district] || 0) + 1; });
+      if (charts.dist) charts.dist.destroy();
+      charts.dist = new Chart(document.getElementById("chartDistricts"), {
+        type: "bar",
+        data: {
+          labels: Object.keys(distCounts),
+          datasets: [{ label: "عدد العيوب", data: Object.values(distCounts), backgroundColor: "#38bdf8" }]
+        },
+        options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+      });
+
+      // 4. Inspection Timeline (by week/month-day)
+      const dateCounts = {};
+      rows.forEach(r => {
+        if (!r.inspection_date) return;
+        const ym = r.inspection_date.slice(0, 7);
+        dateCounts[ym] = (dateCounts[ym] || 0) + 1;
+      });
+      const sortedDates = Object.keys(dateCounts).sort();
+      if (charts.time) charts.time.destroy();
+      charts.time = new Chart(document.getElementById("chartTimeline"), {
+        type: "bar",
+        data: {
+          labels: sortedDates,
+          datasets: [{ label: "الفحوصات الشهرية", data: sortedDates.map(k => dateCounts[k]), backgroundColor: "#8b5cf6" }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+      });
+    }
+
+    function updateTable(rows) {
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+      const sorted = [...rows].sort((a, b) => {
+        const rank = { High: 0, Medium: 1, Low: 2 };
+        return (rank[a.priority] - rank[b.priority]) || (b.area_m2 - a.area_m2);
+      });
+
+      sorted.forEach(d => {
+        const tr = document.createElement("tr");
+        const pCls = d.priority === "High" ? "pill-high" : d.priority === "Medium" ? "pill-medium" : "pill-low";
+        const rCls = d.repaired === "Yes" ? "pill-yes" : "pill-no";
+        tr.innerHTML = `
+          <td><b>${d.id}</b></td>
+          <td>${d.district}</td>
+          <td>${d.road}</td>
+          <td>${TYPE_AR[d.type] || d.type}</td>
+          <td><span class="pill ${pCls}">${d.priority}</span></td>
+          <td>${d.area_m2.toFixed(3)}</td>
+          <td>${d.inspection_date || "-"}</td>
+          <td><span class="pill ${rCls}">${d.repaired === "Yes" ? "نعم" : "لا"}</span></td>
+          <td>${d.has_pic ? '<span class="pill pill-pic">توجد صورة</span>' : "-"}</td>
+        `;
+        tr.addEventListener("click", () => {
+          const m = markerByOid[d.oid];
+          if (m) {
+            map.flyTo(m.getLatLng(), 17, { duration: 0.6 });
+            m.openPopup();
+          }
+        });
+        tbody.appendChild(tr);
+      });
+      document.getElementById("tableCountLabel").textContent = `${rows.length} صف`;
+    }
+
+    function applyFilters() {
+      const rows = getFiltered();
+      updateKPIs(rows);
+      updateMap(rows);
+      updateCharts(rows);
+      updateTable(rows);
+    }
+
+    // Event Listeners
+    ["fDistrict", "fPriority", "fType", "fRepaired", "fPicOnly"].forEach(id => {
+      document.getElementById(id).addEventListener("change", applyFilters);
+    });
+    document.getElementById("fSearch").addEventListener("input", applyFilters);
+    document.getElementById("btnReset").addEventListener("click", () => {
+      fDistrict.value = "ALL";
+      document.getElementById("fPriority").value = "ALL";
+      fType.value = "ALL";
+      document.getElementById("fRepaired").value = "ALL";
+      document.getElementById("fSearch").value = "";
+      document.getElementById("fPicOnly").checked = false;
+      applyFilters();
+      map.fitBounds(districtLayer.getBounds(), { padding: [15, 15] });
+    });
+
+    document.getElementById("btnCsv").addEventListener("click", () => {
+      const rows = getFiltered();
+      const headers = ["Defect_ID", "District", "Road_Name", "Defect_Type", "Priority", "Area_m2", "Inspection_Date", "Repaired", "X", "Y"];
+      const csvLines = [headers.join(",")];
+      rows.forEach(r => {
+        csvLines.push([
+          r.id, `"${r.district}"`, `"${r.road}"`, r.type, r.priority,
+          r.area_m2, r.inspection_date || "", r.repaired, r.x, r.y
+        ].join(","));
+      });
+      const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "road_defects_filtered.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Initial render
+    applyFilters();
+  </script>
+</body>
+</html>

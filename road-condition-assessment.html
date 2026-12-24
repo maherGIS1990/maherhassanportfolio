@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Road Condition Assessment Using GIS | Maher Hassan</title>
+    <meta name="description" content="GIS road-condition assessment project with an interactive dashboard, defect examples, and maintenance-priority maps.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071820'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='24' font-weight='800' fill='%2320c997' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index.html#home" class="logo">
+                <span class="logo-mark">MH</span>
+                <span>Maher Hassan</span>
+            </a>
+            <nav aria-label="Secondary navigation">
+                <a href="index.html#home">Home</a>
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-detail-hero">
+            <div class="container detail-grid">
+                <div>
+                    <span class="eyebrow">GIS • ROAD CONDITION • MAINTENANCE PRIORITIZATION</span>
+                    <h1>Road Condition Assessment Using GIS</h1>
+                    <p>
+                        An interactive GIS workflow for reviewing road defects,
+                        their locations, repair status and maintenance priorities
+                        across a mapped street network.
+                    </p>
+                    <div class="project-detail-meta">
+                        <span><i class="fa-solid fa-road" aria-hidden="true"></i> 333.05 km street network</span>
+                        <span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Riyadh, Saudi Arabia</span>
+                        <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Demonstration dataset</span>
+                    </div>
+                    <div class="project-tags detail-tags">
+                        <span>ArcGIS Pro</span>
+                        <span>GIS</span>
+                        <span>Leaflet</span>
+                        <span>JavaScript</span>
+                        <span>Road Maintenance</span>
+                    </div>
+                    <div class="project-detail-actions">
+                        <a href="road-condition-assessment-gis/dashboard.html" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            Open interactive dashboard
+                        </a>
+                        <a href="index.html#projects" class="btn btn-secondary light-btn">
+                            Back to portfolio
+                        </a>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <img src="road-condition-assessment-gis/images/priority-maps/high-priority.jpg" alt="High-priority road defects assessment map">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container detail-content">
+                <div class="detail-intro">
+                    <h2>Project overview</h2>
+                    <p>
+                        The dashboard brings defect locations, road segments,
+                        district boundaries and priority summaries into one
+                        interactive view. Its published records are synthetic
+                        demonstration data prepared to illustrate the workflow;
+                        they are not a live road-condition inventory.
+                    </p>
+                </div>
+
+                <div class="detail-grid-two">
+                    <div class="detail-card">
+                        <h3>Assessment workflow</h3>
+                        <ul>
+                            <li>Map road-defect observations by type, district and priority</li>
+                            <li>Review inspection dates, repair status and attached sample photos</li>
+                            <li>Summarize observations by priority and maintenance status</li>
+                            <li>Explore a 3,162-segment street network spanning 333.05 km</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h3>Interactive dashboard</h3>
+                        <p>
+                            Filter the demonstration observations, inspect map
+                            features, compare charts and open the sample defect
+                            photos from the dashboard.
+                        </p>
+                        <a href="road-condition-assessment-gis/dashboard.html" class="project-link" target="_blank" rel="noopener noreferrer">
+                            Launch the dashboard <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">PROJECT IMAGERY</span>
+                    <h2>Defect examples</h2>
+                    <p>Representative ArcGIS inspection views, grouped by defect type and priority.</p>
+                </div>
+                <div class="afif-project-gallery">
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open longitudinal crack, low priority example">
+                        <img src="road-condition-assessment-gis/images/defect-samples/longitudinal-crack-low.png" alt="ArcGIS inspection view of a low-priority longitudinal crack">
+                        <figcaption>Longitudinal crack • Low priority</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open transverse crack, high priority example">
+                        <img src="road-condition-assessment-gis/images/defect-samples/transverse-crack-high.png" alt="ArcGIS inspection view of a high-priority transverse crack">
+                        <figcaption>Transverse crack • High priority</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open alligator cracking, high priority example">
+                        <img src="road-condition-assessment-gis/images/defect-samples/alligator-cracking-high.png" alt="ArcGIS inspection view of high-priority alligator cracking">
+                        <figcaption>Alligator cracking • High priority</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">PRIORITY MAPS</span>
+                    <h2>Maintenance prioritization</h2>
+                    <p>Map layouts showing the distribution of demonstration defects for each maintenance priority.</p>
+                </div>
+                <div class="afif-project-gallery">
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open high-priority road condition map">
+                        <img src="road-condition-assessment-gis/images/priority-maps/high-priority.jpg" alt="High-priority road defects map">
+                        <figcaption>High priority</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open medium-priority road condition map">
+                        <img src="road-condition-assessment-gis/images/priority-maps/medium-priority.jpg" alt="Medium-priority road defects map">
+                        <figcaption>Medium priority</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="Open low-priority road condition map">
+                        <img src="road-condition-assessment-gis/images/priority-maps/low-priority.jpg" alt="Low-priority road defects map">
+                        <figcaption>Low priority</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>Maher Hassan</strong>
+                <span>GIS Analyst &amp; Geospatial Systems Specialist</span>
+            </div>
+            <p>&copy; <span id="year">2026</span> Maher Hassan. All rights reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
