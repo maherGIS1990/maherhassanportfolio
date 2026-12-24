@@ -115,12 +115,15 @@ if (afifMapItems.length) {
     const closeButton = document.createElement("button");
     closeButton.type = "button";
     closeButton.className = "lightbox-close";
-    closeButton.setAttribute("aria-label", "Close image preview");
+    closeButton.setAttribute(
+        "aria-label",
+        document.documentElement.lang === "ar" ? "إغلاق معاينة الصورة" : "Close image preview"
+    );
     closeButton.innerHTML = "&times;";
 
     const lightboxImage = document.createElement("img");
     lightboxImage.className = "lightbox-image";
-    lightboxImage.alt = "Expanded Afif project map";
+    lightboxImage.alt = document.documentElement.lang === "ar" ? "معاينة مكبرة للصورة" : "Expanded project image";
 
     const caption = document.createElement("p");
     caption.className = "lightbox-caption";

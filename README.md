@@ -4,6 +4,8 @@ GIS portfolio featuring spatial analysis, cartography, GIS automation, web mappi
 
 🔗 Live site: https://mahergis1990.github.io/maherhassanportfolio/
 
+🌐 Arabic version: https://mahergis1990.github.io/maherhassanportfolio/index-ar.html
+
 ## About
 
 GIS Analyst and Geospatial Systems Specialist with over 13 years of experience turning geographic data into practical, decision-ready outputs. Services include spatial analysis, map design, ArcGIS Pro and QGIS workflows, GIS data preparation, and Python-based geospatial automation.

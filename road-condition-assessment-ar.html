@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقييم حالة الطرق باستخدام GIS | ماهر حسن</title>
+    <meta name="description" content="مشروع لتقييم عيوب الطرق باستخدام GIS ولوحة تفاعلية لعرض المواقع وحالة الإصلاح وأولويات الصيانة والخرائط.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23071820'/%3E%3Ctext x='32' y='42' font-family='Arial, sans-serif' font-size='24' font-weight='800' fill='%2320c997' text-anchor='middle'%3EMH%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body dir="rtl">
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="index-ar.html#home" class="logo">
+                <span class="logo-mark">MH</span>
+                <span>ماهر حسن</span>
+            </a>
+            <nav aria-label="التنقل">
+                <a href="index-ar.html#home">الرئيسية</a>
+                <a href="index-ar.html#projects">المشاريع</a>
+                <a href="index-ar.html#contact">تواصل معي</a>
+            </nav>
+            <a href="road-condition-assessment.html" class="language-toggle" lang="en" hreflang="en">English</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="project-detail-hero">
+            <div class="container detail-grid">
+                <div>
+                    <span class="eyebrow">GIS • حالة الطرق • ترتيب أولويات الصيانة</span>
+                    <h1>تقييم حالة الطرق باستخدام نظم المعلومات الجغرافية</h1>
+                    <p>
+                        سير عمل مكاني تفاعلي لاستعراض عيوب الطرق ومواقعها
+                        وحالة الإصلاح وأولويات الصيانة على شبكة الطرق.
+                    </p>
+                    <div class="project-detail-meta">
+                        <span><i class="fa-solid fa-road" aria-hidden="true"></i> شبكة بطول 333.05 كم</span>
+                        <span><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> الرياض، المملكة العربية السعودية</span>
+                        <span><i class="fa-solid fa-circle-info" aria-hidden="true"></i> بيانات تجريبية</span>
+                    </div>
+                    <div class="project-tags detail-tags">
+                        <span>ArcGIS Pro</span><span>GIS</span><span>Leaflet</span>
+                        <span>JavaScript</span><span>صيانة الطرق</span>
+                    </div>
+                    <div class="project-detail-actions">
+                        <a href="road-condition-assessment-gis/dashboard.html" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                            افتح لوحة البيانات التفاعلية
+                        </a>
+                        <a href="index-ar.html#projects" class="btn btn-secondary light-btn">العودة إلى المشاريع</a>
+                    </div>
+                </div>
+                <div class="detail-visual">
+                    <img src="road-condition-assessment-gis/images/priority-maps/high-priority.jpg" alt="خريطة عيوب الطرق ذات الأولوية العالية">
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container detail-content">
+                <div class="detail-intro">
+                    <h2>نبذة عن المشروع</h2>
+                    <p>
+                        تجمع لوحة البيانات مواقع العيوب ومقاطع الطرق وحدود
+                        الأحياء ومؤشرات الأولوية في عرض تفاعلي واحد. السجلات
+                        المنشورة بيانات تجريبية أُعدت لتوضيح سير العمل، وليست
+                        جردًا ميدانيًا حيًا لحالة الطرق.
+                    </p>
+                </div>
+                <div class="detail-grid-two">
+                    <div class="detail-card">
+                        <h3>سير عمل التقييم</h3>
+                        <ul>
+                            <li>عرض ملاحظات عيوب الطرق حسب النوع والحي والأولوية</li>
+                            <li>مراجعة تواريخ الفحص وحالة الإصلاح والصور التوضيحية</li>
+                            <li>تلخيص الملاحظات حسب الأولوية وحالة الصيانة</li>
+                            <li>استعراض شبكة تضم 3,162 مقطع طريق بطول 333.05 كم</li>
+                        </ul>
+                    </div>
+                    <div class="detail-card">
+                        <h3>لوحة البيانات التفاعلية</h3>
+                        <p>
+                            تتيح اللوحة تصفية السجلات التجريبية واستعراض
+                            المعالم على الخريطة ومقارنة الرسوم البيانية
+                            وفتح صور العيوب التوضيحية.
+                        </p>
+                        <a href="road-condition-assessment-gis/dashboard.html" class="project-link" target="_blank" rel="noopener noreferrer">
+                            الانتقال إلى اللوحة <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">صور المشروع</span>
+                    <h2>أمثلة على عيوب الرصف</h2>
+                    <p>صور توضيحية من مشروع ArcGIS مصنفة حسب نوع العيب والأولوية.</p>
+                </div>
+                <div class="afif-project-gallery">
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح مثال شق طولي بأولوية منخفضة">
+                        <img src="road-condition-assessment-gis/images/defect-samples/longitudinal-crack-low.png" alt="مثال شق طولي بأولوية منخفضة في ArcGIS">
+                        <figcaption>شق طولي • أولوية منخفضة</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح مثال شق عرضي بأولوية عالية">
+                        <img src="road-condition-assessment-gis/images/defect-samples/transverse-crack-high.png" alt="مثال شق عرضي بأولوية عالية في ArcGIS">
+                        <figcaption>شق عرضي • أولوية عالية</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح مثال تشققات شبكية بأولوية عالية">
+                        <img src="road-condition-assessment-gis/images/defect-samples/alligator-cracking-high.png" alt="مثال تشققات شبكية بأولوية عالية في ArcGIS">
+                        <figcaption>تشققات شبكية • أولوية عالية</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">خرائط الأولوية</span>
+                    <h2>ترتيب أولويات الصيانة</h2>
+                    <p>خرائط توضح التوزيع المكاني لعيوب البيانات التجريبية حسب أولوية الصيانة.</p>
+                </div>
+                <div class="afif-project-gallery">
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح خريطة الأولوية العالية">
+                        <img src="road-condition-assessment-gis/images/priority-maps/high-priority.jpg" alt="خريطة عيوب الطرق ذات الأولوية العالية"><figcaption>أولوية عالية</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح خريطة الأولوية المتوسطة">
+                        <img src="road-condition-assessment-gis/images/priority-maps/medium-priority.jpg" alt="خريطة عيوب الطرق ذات الأولوية المتوسطة"><figcaption>أولوية متوسطة</figcaption>
+                    </figure>
+                    <figure class="afif-map-item" tabindex="0" role="button" aria-label="فتح خريطة الأولوية المنخفضة">
+                        <img src="road-condition-assessment-gis/images/priority-maps/low-priority.jpg" alt="خريطة عيوب الطرق ذات الأولوية المنخفضة"><figcaption>أولوية منخفضة</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>ماهر حسن</strong>
+                <span>محلل نظم معلومات جغرافية واختصاصي حلول مكانية</span>
+            </div>
+            <p>© <span id="year">2026</span> ماهر حسن. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

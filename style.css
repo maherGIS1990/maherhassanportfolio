@@ -1753,3 +1753,56 @@ nav a:hover, nav a:focus-visible { color: var(--primary); }
         grid-template-columns: 1fr;
     }
 }
+
+.language-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.language-toggle:hover,
+.language-toggle:focus-visible {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+body[dir="rtl"] {
+    font-family: "Cairo", Tahoma, sans-serif;
+}
+
+body[dir="rtl"] .skip-link {
+    right: 12px;
+    left: auto;
+}
+
+body[dir="rtl"] .project-category {
+    right: 18px;
+    left: auto;
+}
+
+body[dir="rtl"] .detail-card ul {
+    padding-right: 18px;
+    padding-left: 0;
+}
+
+body[dir="rtl"] .lightbox-close {
+    right: auto;
+    left: 12px;
+}
+
+body[dir="rtl"] .map-feature-card figcaption {
+    letter-spacing: normal;
+    text-align: right;
+    text-transform: none;
+}
+
+body[dir="rtl"] .project-link .fa-arrow-right {
+    transform: rotate(180deg);
+}
