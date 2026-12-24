@@ -1678,3 +1678,40 @@ nav a:hover, nav a:focus-visible { color: var(--primary); }
 @media (prefers-reduced-motion: reduce) {
     .afif-map-item img, .map-feature-card img { transition: none; }
 }
+
+.hero-portrait {
+    width: min(100%, 460px);
+    justify-self: center;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 30px;
+    background: linear-gradient(145deg, rgba(67,217,173,.34), rgba(255,255,255,.05));
+    box-shadow: 0 30px 80px rgba(0,0,0,.28);
+}
+
+.hero-portrait img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 42%;
+    border-radius: 22px;
+}
+
+.hero-portrait-caption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px 4px;
+    color: #edf8fa;
+}
+
+.hero-portrait-caption strong,
+.hero-portrait-caption span:last-child {
+    display: block;
+}
+
+.hero-portrait-caption span:last-child {
+    color: #a9c2c8;
+    font-size: 12px;
+}
