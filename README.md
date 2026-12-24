@@ -14,6 +14,8 @@ Selected project evidence:
 - Road assessment dashboard: mapped 3,162 street segments across 333.05 km. Its published defect records are synthetic demonstration data.
 - Los Angeles crime study: mapped density, theft, district patterns, and trends from 2020 through 2022 using a QGIS-based workflow.
 
+Some projects were developed with assistance from Antigravity and Codex.
+
 ## Featured Story Map
 
 **[Geodetic Control Network Densification in Afif](https://arcg.is/1WeOm93)**
