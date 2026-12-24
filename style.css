@@ -1715,3 +1715,41 @@ nav a:hover, nav a:focus-visible { color: var(--primary); }
     color: #a9c2c8;
     font-size: 12px;
 }
+
+.about-evidence {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.about-evidence > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+}
+
+.about-evidence strong {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.about-evidence span,
+.about-evidence-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.about-evidence-note {
+    margin-top: 10px;
+}
+
+@media (max-width: 720px) {
+    .about-evidence {
+        grid-template-columns: 1fr;
+    }
+}

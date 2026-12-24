@@ -1,12 +1,18 @@
-﻿# Maher Hassan | GIS Analyst & GeoAI Specialist
+﻿# Maher Hassan | GIS Analyst & Geospatial Systems Specialist
 
-GIS portfolio showcasing spatial analysis, geospatial systems, cartography, automation, and GeoAI-driven workflows.
+GIS portfolio featuring spatial analysis, cartography, GIS automation, web mapping, and geospatial decision-support projects.
 
 🔗 Live site: https://mahergis1990.github.io/maherhassanportfolio/
 
 ## About
 
-GIS Analyst and Geospatial Systems Specialist focused on turning geographic data into practical, decision-ready solutions for planning, analysis, mapping, and operational automation.
+GIS Analyst and Geospatial Systems Specialist with over 13 years of experience turning geographic data into practical, decision-ready outputs. Services include spatial analysis, map design, ArcGIS Pro and QGIS workflows, GIS data preparation, and Python-based geospatial automation.
+
+Selected project evidence:
+
+- Afif geodetic network study: tested 2 km coverage scenarios and recommended three strategic densification points.
+- Road assessment dashboard: mapped 3,162 street segments across 333.05 km. Its published defect records are synthetic demonstration data.
+- Los Angeles crime study: mapped density, theft, district patterns, and trends from 2020 through 2022 using a QGIS-based workflow.
 
 ## Featured Story Map
 
@@ -47,8 +53,8 @@ Explore the [interactive dashboard](https://mahergis1990.github.io/maherhassanpo
 
 ## Portfolio highlights
 
-- Spatial analysis and cartographic storytelling
-- GIS automation and Python workflows
-- QGIS and ArcGIS Pro project delivery
-- Remote sensing and GeoAI exploration
-- Geospatial problem solving with measurable impact
+- Spatial analysis and cartographic storytelling supported by published project maps
+- ArcGIS Pro and QGIS workflows, including a QGIS-based crime mapping project
+- Python and GIS automation capabilities
+- Interactive GIS dashboard and geospatial decision-support outputs
+- GeoAI exploration presented as a capability, not as a completed case study
